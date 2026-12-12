@@ -414,6 +414,23 @@ static UnsignedInt computeLooseDataID( void )
 		// canonical regardless of how an entry got here.
 		std::sort(found.begin(), found.end());
 
+		// GeneralsX: Hash the copy the loader read: under a mod's CommandSet/CommandButton
+		// INI::loadFileDirectory reads the mod's copy, which GV's own !!GXCameoHD.big may outrank, and skips the patch's
+		// split files (INI::loadedCopyOf). Hashing copy 0 would let two versions of one mod pass the join.
+		// Every other file, and every file of a stock install, is copy 0 as before.
+		std::vector<Int> copies;
+		for (size_t i = 0; i < found.size(); )
+		{
+			const Int copy = INI::loadedCopyOf(found[i].second);
+			if (copy < 0)
+			{
+				found.erase(found.begin() + (std::ptrdiff_t)i);
+				continue;
+			}
+			copies.push_back(copy);
+			++i;
+		}
+
 		// Hash the count and any truncation, so a file appearing or disappearing moves the
 		// digest even when nothing else about the set changed. The count is taken AFTER the
 		// probes, so it reflects what is actually hashed below.
@@ -430,7 +447,7 @@ static UnsignedInt computeLooseDataID( void )
 			UnsignedInt bytes = 0;
 			bool readable = false;
 
-			File *fp = TheFileSystem->openFile(found[i].second.str(), File::READ | File::BINARY);
+			File *fp = TheFileSystem->openFile(found[i].second.str(), File::READ | File::BINARY, File::BUFFERSIZE, (FileInstance)copies[i]);
 			if (fp != NULL)
 			{
 				char buf[8192];
@@ -454,8 +471,8 @@ static UnsignedInt computeLooseDataID( void )
 			// Release-visible, for the same reason as the [ARCHIVES] trace: when two peers
 			// disagree on dataID the value alone does not say which file did it, and DEBUG_LOG
 			// is ((void)0) in every shipping preset.
-			fprintf(stderr, "[SIMID] loose %-44s bytes=%-8u crc=%08X%s\n",
-				key.c_str(), bytes, content, readable ? "" : "  <== UNREADABLE");
+			fprintf(stderr, "[SIMID] loose %-44s bytes=%-8u crc=%08X%s%s\n",
+				key.c_str(), bytes, content, readable ? "" : "  <== UNREADABLE", copies[i] != 0 ? "  (the mod's copy)" : "");
 		}
 
 		if (truncated)

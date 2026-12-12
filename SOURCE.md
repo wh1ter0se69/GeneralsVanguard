@@ -1,17 +1,17 @@
-# Generals Vanguard 0.9.94 — source
+# Generals Vanguard 0.9.95 — source
 
-This repository is the source code of **Generals Vanguard 0.9.94** (tagged and named GeneralsX 0.9.94 in the commit), the
-release published on 11 December 2026
+This repository is the source code of **Generals Vanguard 0.9.95** (tagged and named GeneralsX 0.9.95 in the commit), the
+release published on 12 December 2026
 (the game for Windows, Linux and macOS and the Windows installer; the iOS/iPadOS build in this source is in testing
 and has no public download). The launcher that ships with the release is a separate program and is not part of this
 repository. The Windows updater (`GeneralsXUpdate.exe`) is part of the game's licence and its source is here, in
 `scripts/build/windows/launcher/` (`gxlaunch.c`, `gxlaunch.rc`, `build-launcher.cmd`), with the one icon file it
-references, `scripts/launcher-rs/gxlauncher/icons/icon.ico`; the 0.9.94 updater is built from this source.
+references, `scripts/launcher-rs/gxlauncher/icons/icon.ico`; the 0.9.95 updater is built from this source.
 
-It is a snapshot of commit `df9d9ee58f72079e02598de44486632231f0a57b` of the GeneralsX development
+It is a snapshot of commit `8bbad3faa7f87b933346e885825ce45b4afa0fbf` of the GeneralsX development
 repository, published as one commit, with comments edited for publication. Every statement and string
 compiled into a release build is the same as in that commit, but **a game built from this tree cannot play
-with the published 0.9.94**, because the comment edits change the source id the engine compares before a
+with the published 0.9.95**, because the comment edits change the source id the engine compares before a
 match. Both are explained below, with commands to check them.
 
 GeneralsX is licensed under the GNU General Public License v3.0 or later, with the additional terms
@@ -51,7 +51,7 @@ checkouts of other projects are not part of the released programs and are not in
   Windows download with the launcher and its updater, checks both against the development repository and does not
   run from this tree.
 
-The Apple builds compile DXVK from the one submodule, pinned to the exact commit 0.9.94 used:
+The Apple builds compile DXVK from the one submodule, pinned to the exact commit 0.9.95 used:
 
 ```sh
 git submodule update --init --recursive references/fbraz3-dxvk
@@ -64,12 +64,12 @@ the build files.
 Some packaging scripts build on a remote machine and read its address from `scripts/test/local.env`
 (not included; copy `scripts/test/local.env.example` and fill it in).
 
-A binary you build embeds this repository's commit id, not `df9d9ee58f`, so it reports a different
-build id than the published 0.9.94 files.
+A binary you build embeds this repository's commit id, not `8bbad3faa7`, so it reports a different
+build id than the published 0.9.95 files.
 
 ## What differs from the shipped commit
 
-For the `v0.9.94` tag, the publication edited 433 files of `df9d9ee58f` and added this one. The edits are:
+For the `v0.9.95` tag, the publication edited 436 files of `8bbad3faa7` and added this one. The edits are:
 
 * comments: personal names replaced by the `wh1ter0se` handle, profanity reworded, notes about how the project was
   worked on removed, headers that named upstream's authors on files they did not write changed to
@@ -84,33 +84,33 @@ For the `v0.9.94` tag, the publication edited 433 files of `df9d9ee58f` and adde
   check files that nothing in the game or the packages reads (`scripts/build/test-runsh-linux-root.sh`,
   `scripts/build/winmacro-check.py`, `scripts/build/windows/launcher/test-product-dir.sh`, `scripts/build/macos/test-display-names.sh`).
 
-The files of `df9d9ee58f` that are not here are the launcher (its source has its own licence and is not published),
+The files of `8bbad3faa7` that are not here are the launcher (its source has its own licence and is not published),
 internal notes, test harnesses and the online services' server code; see "What is here".
 
 The C and C++ sources are the same as the shipped commit's once comments and layout are set aside. To
 check, run
 
 ```sh
-python3 scripts/tooling/comment-free-sha.py v0.9.94
+python3 scripts/tooling/comment-free-sha.py v0.9.95
 ```
 
-It prints `2b41406800d5410c247e10e3b450c8f779a04c0d3d03db3aa0a7391c642f3bba  4676 files`, the value the
-shipped commit gives for the same 4,679 files.
+It prints `7875a14477f5817d2d0b590eebbbee6f221ba717f785bfa6fbf628fded7148a5  4680 files`, the value the
+shipped commit gives for the same 4,680 files.
 
-## A build of this tree does not play with 0.9.94
+## A build of this tree does not play with 0.9.95
 
 GeneralsX peers run the simulation in lockstep, so before a match the engine compares a **source id**
 (`sourceID`): a hash of the text of every file the simulation is built from, taken at build time by
 `resources/gitinfo/simsourcedigest_watcher.cmake`. Peers whose source ids differ refuse each other.
 Comments are part of that text, and edited files feed the hash, so this tree has a different
-source id from the one 0.9.94 shipped with:
+source id from the one 0.9.95 shipped with:
 
 | | Zero Hour | Generals |
 |---|---|---|
-| published 0.9.94 (`df9d9ee58f`) | `0x991425AD` | `0xD31113D7` |
-| this tree (`v0.9.94`) | `0x662FDDF6` | `0x383DF6BF` |
+| published 0.9.95 (`8bbad3faa7`) | `0x3E4344B4` | `0x5C514E58` |
+| this tree (`v0.9.95`) | `0x992D196E` | `0x36335D94` |
 
-A game built from this tree is refused by official 0.9.94 players, and refuses them. The build prints the
+A game built from this tree is refused by official 0.9.95 players, and refuses them. The build prints the
 value (`SimID source digest: ZH=0x... G=0x...`); to read it without building, run from the repository root:
 
 ```sh

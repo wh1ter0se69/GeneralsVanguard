@@ -188,9 +188,9 @@
   ],
   "homepage": "https://www.gnu.org/software/libc/libc.html",
   "source": "glibc",
-  "source_version": "2.39-0ubuntu8.12",
+  "source_version": "2.39-0ubuntu8.13",
   "text": "d3c95b56fa33",
-  "version": "2.39-0ubuntu8.12"
+  "version": "2.39-0ubuntu8.13"
  },
  "libcairo-gobject2": {
   "files": [
@@ -283,9 +283,9 @@
   ],
   "homepage": "https://github.com/OpenPrinting/cups/",
   "source": "cups",
-  "source_version": "2.4.7-1.2ubuntu7.14",
+  "source_version": "2.4.7-1.2ubuntu7.17",
   "text": "82dabde9d9e1",
-  "version": "2.4.7-1.2ubuntu7.14"
+  "version": "2.4.7-1.2ubuntu7.17"
  },
  "libdatrie1": {
   "files": [
@@ -315,9 +315,9 @@
   ],
   "homepage": "https://dbus.freedesktop.org/",
   "source": "dbus",
-  "source_version": "1.14.10-4ubuntu4.1",
+  "source_version": "1.14.10-4ubuntu4.2",
   "text": "20d4fee565b0",
-  "version": "1.14.10-4ubuntu4.1"
+  "version": "1.14.10-4ubuntu4.2"
  },
  "libdeflate0": {
   "files": [
@@ -599,9 +599,9 @@
   ],
   "homepage": "https://gstreamer.freedesktop.org",
   "source": "gst-plugins-base1.0",
-  "source_version": "1.24.2-1ubuntu0.7",
+  "source_version": "1.24.2-1ubuntu0.8",
   "text": "1562456a438e",
-  "version": "1.24.2-1ubuntu0.7"
+  "version": "1.24.2-1ubuntu0.8"
  },
  "libgstreamer-plugins-base1.0-0": {
   "files": [
@@ -615,9 +615,9 @@
   ],
   "homepage": "https://gstreamer.freedesktop.org",
   "source": "gst-plugins-base1.0",
-  "source_version": "1.24.2-1ubuntu0.7",
+  "source_version": "1.24.2-1ubuntu0.8",
   "text": "1562456a438e",
-  "version": "1.24.2-1ubuntu0.7"
+  "version": "1.24.2-1ubuntu0.8"
  },
  "libgstreamer1.0-0": {
   "files": [
@@ -1836,9 +1836,9 @@
   ],
   "homepage": "https://www.x.org/",
   "source": "libxi",
-  "source_version": "2:1.8.1-1ubuntu0.1",
+  "source_version": "2:1.8.1-1ubuntu0.2",
   "text": "c812f9c54513",
-  "version": "2:1.8.1-1ubuntu0.1"
+  "version": "2:1.8.1-1ubuntu0.2"
  },
  "libxinerama1": {
   "files": [
